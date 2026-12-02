@@ -51,9 +51,9 @@ for it.
 
 > Pulse Analytics counts visitors without cookies or stored IP addresses. The script this plugin adds to your pages is about 3 KB.
 
-**Description (posted on the JED 09-11-2026, with version 1.0.1):**
+**Description (posted on the JED 09-11-2026 with version 1.0.1; consent sentence scoped "in many countries" 02-12-2026):**
 
-Pulse Analytics adds privacy-first web analytics to a Joomla site with one system plugin. It sets no cookies and never stores IP addresses, so it needs no consent banner of its own. The script it adds to your pages is about 3 KB.
+Pulse Analytics adds privacy-first web analytics to a Joomla site with one system plugin. It sets no cookies and never stores IP addresses, so in many countries it needs no consent banner of its own. The script it adds to your pages is about 3 KB.
 
 How it works
 
