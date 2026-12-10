@@ -17,6 +17,16 @@ domain configured meaning auto-detect rather than an empty attribute; an invalid
 domain dropped rather than injected; and **zero** references to `ciphera` in the
 administrator.
 
+Since 1.2.0 (the "Self-hosted server" setting), eight more, all green on **6.1.3 and
+5.4.8** on 10-12-2026 (13 of 13 on each): an empty server gives the same tag byte for byte;
+a server gives `<server>/script.js` with `data-api="<server>"` and no `?version`; a server
+wins over the custom API origin; a stored server that is not an https origin gives no tag;
+and four saves through the real administrator form (`scripts/form-check.php`: a sign-in,
+then Save in com_plugins), where http and a path are refused with the field's message and
+leave the setting as it was, a valid address is stored as a clean origin, and an empty
+field is stored empty. A mutation that let `http://` through turned three of them red.
+`form-check.php` needs PHP's curl extension.
+
 Joomla core's own `php-cs-fixer` rule set — taken verbatim from
 `joomla-cms/.php-cs-fixer.dist.php` with only the finder repointed — reports
 **0 of 3 files** needing changes.

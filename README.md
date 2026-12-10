@@ -31,6 +31,7 @@ hostname, which is correct for a site served on one domain.
 |---|---|---|
 | Domain | empty | The domain this site is registered under in Pulse. Empty means auto-detect. |
 | Custom API origin | empty | Route events through your own proxy origin. Enter the origin only, without a path. |
+| Self-hosted server | empty | Leave this empty to use Pulse Cloud. If you run Pulse Community Edition, enter your server's address, such as `https://analytics.example.com`. |
 
 Scroll depth, outbound links, file downloads, and clicks, copies and form submits are each switched on or off in
 your site's settings in Pulse (Settings → General). The tag stays the same, so there is nothing to change here.
@@ -61,6 +62,28 @@ adds `?<version>` to assets by default, and doing that to a third-party CDN URL
 would make every Joomla site request a distinct URL from ours. The plugin
 registers its assets with `version => false` to prevent it, and
 `scripts/verify.sh` asserts this against a real install.
+
+## Pulse Community Edition
+
+Pulse Community Edition is the version of Pulse you run on your own server. To
+send this site's visits there, enter the server's address in **Self-hosted
+server**, for example `https://analytics.example.com`. The tag then loads the
+script from your server and sends the events back to it:
+
+```html
+<script src="https://analytics.example.com/script.js" defer data-domain="example.com" data-api="https://analytics.example.com"></script>
+```
+
+Leave the setting empty to use Pulse Cloud. The tag is then exactly what it was
+before this setting existed.
+
+The address must start with `https://` and may end in a port. The plugin form
+refuses a path, a query or anything else after the host name, and says why.
+With a server set, the plugin ignores the custom API origin, because your
+server receives the events. If the stored setting holds an address the form
+would refuse, the plugin adds no tag at all, so the visits never go to Pulse
+Cloud instead. A Content-Security-Policy needs your server's address in
+`script-src` and `connect-src`.
 
 ## A mistyped domain is dropped instead of injected
 

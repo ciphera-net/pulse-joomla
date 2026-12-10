@@ -87,7 +87,7 @@ not stored twice.
 `https://pulse.ciphera.net/demo` · Support `support@ciphera.net` ·
 Source `https://github.com/ciphera-net/pulse-joomla`
 
-**Download:** `https://cdn.ciphera.net/joomla/plg_system_pulseanalytics-1.1.0.zip`
+**Download:** `https://cdn.ciphera.net/joomla/plg_system_pulseanalytics-1.2.0.zip`
 
 ## JED Checker — run, and it found a bug in JED Checker
 
