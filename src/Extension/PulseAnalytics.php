@@ -74,6 +74,12 @@ final class PulseAnalytics extends CMSPlugin implements SubscriberInterface
      * The core script loads the interactions script by itself when the site's
      * settings in Pulse switch it on, so this plugin registers one asset only.
      *
+     * A self-hosted server serves the script and receives the events. A stored
+     * server address that is not an https origin adds no tag at all: falling
+     * back to Pulse Cloud would send the visits somewhere the site owner did
+     * not choose. The settings form refuses such an address (Rule\ServerRule),
+     * so only a value written past the form can hold one.
+     *
      * @param   BeforeCompileHeadEvent  $event  The event object.
      *
      * @return  void
@@ -82,13 +88,20 @@ final class PulseAnalytics extends CMSPlugin implements SubscriberInterface
      */
     public function injectTag(BeforeCompileHeadEvent $event): void
     {
+        $server = TagBuilder::normalizeServer((string) $this->params->get('server', ''));
+
+        if ($server === null) {
+            return;
+        }
+
         $event->getDocument()->getWebAssetManager()->registerAndUseScript(
             'pulseanalytics.tracker',
-            TagBuilder::SCRIPT_URL,
+            TagBuilder::scriptUrl($server),
             TagBuilder::ASSET_OPTIONS,
             TagBuilder::trackerAttributes(
                 (string) $this->params->get('domain', ''),
-                (string) $this->params->get('api', '')
+                (string) $this->params->get('api', ''),
+                $server
             )
         );
     }

@@ -7,7 +7,7 @@
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<authorEmail>support@ciphera.net</authorEmail>
 	<authorUrl>https://ciphera.net</authorUrl>
-	<version>1.1.0</version>
+	<version>1.2.0</version>
 	<description>PLG_SYSTEM_PULSEANALYTICS_XML_DESCRIPTION</description>
 	<namespace path="src">Joomla\Plugin\System\PulseAnalytics</namespace>
 	<files>
@@ -38,6 +38,17 @@
 					label="PLG_SYSTEM_PULSEANALYTICS_FIELD_API"
 					description="PLG_SYSTEM_PULSEANALYTICS_FIELD_API_DESC"
 					filter="string"
+					size="40"
+				/>
+				<field
+					name="server"
+					type="text"
+					label="PLG_SYSTEM_PULSEANALYTICS_FIELD_SERVER"
+					description="PLG_SYSTEM_PULSEANALYTICS_FIELD_SERVER_DESC"
+					filter="Joomla\Plugin\System\PulseAnalytics\TagBuilder::filterServer"
+					validate="server"
+					addruleprefix="Joomla\Plugin\System\PulseAnalytics\Rule"
+					message="PLG_SYSTEM_PULSEANALYTICS_FIELD_SERVER_INVALID"
 					size="40"
 				/>
 			</fieldset>
